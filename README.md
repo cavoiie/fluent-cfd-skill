@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-A Codex skill for Ansys Fluent, PyFluent, and CFD simulation workflows.
+A skill for Ansys Fluent, PyFluent, and CFD simulation workflows.
 
 This repository packages a research-oriented workflow skill for working with Fluent cases, solver setup, convergence diagnosis, and PyFluent MCP automation. It is designed as a judgment layer for agents: it does not replace the Fluent manuals, and it does not bundle a Fluent runtime.
 
@@ -48,13 +48,14 @@ Use the standard templates in [PROMPTS.md](PROMPTS.md) for full CFD reviews, sho
 
 ## Installation
 
-Copy this folder to your Codex skills directory:
+Copy the extracted `fluent-cfd` folder to your assistant's skills directory. If your assistant uses `~/.agents/skills`, run these PowerShell commands from the parent folder for a first-time installation.
 
 ```powershell
-Copy-Item -Recurse . "$env:USERPROFILE\.codex\skills\fluent-cfd"
+New-Item -ItemType Directory -Path "$HOME\.agents\skills" -Force | Out-Null
+Copy-Item -LiteralPath .\fluent-cfd -Destination "$HOME\.agents\skills" -Recurse
 ```
 
-After installation, Codex can trigger the skill when a task mentions Fluent, PyFluent, Fluent TUI, CFD simulation setup, mesh quality, boundary conditions, turbulence models, residual convergence, UDFs, or post-processing.
+After installation, you can use this skill for tasks involving Fluent, PyFluent, Fluent TUI, CFD simulation setup, mesh quality, boundary conditions, turbulence models, residual convergence, UDFs, or post-processing.
 
 ## Versioning
 

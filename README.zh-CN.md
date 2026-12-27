@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-面向 Ansys Fluent、PyFluent 和 CFD 仿真工作流的 Codex skill。
+面向 Ansys Fluent、PyFluent 和 CFD 仿真工作流的技能。
 
 这个仓库提供一个偏研究工程使用的 workflow skill，用于指导 Fluent case 设置、求解器配置、收敛诊断和 PyFluent MCP 自动化。它的定位是 agent 的判断层：不替代 Fluent 官方手册，也不打包 Fluent 运行环境。
 
@@ -48,13 +48,14 @@
 
 ## 安装
 
-将这个文件夹复制到 Codex skills 目录：
+将解压后的 `fluent-cfd` 文件夹复制到所用助手的技能目录。如果助手使用 `~/.agents/skills`，首次安装时可在 `fluent-cfd` 的上一级目录运行以下 PowerShell 命令。
 
 ```powershell
-Copy-Item -Recurse . "$env:USERPROFILE\.codex\skills\fluent-cfd"
+New-Item -ItemType Directory -Path "$HOME\.agents\skills" -Force | Out-Null
+Copy-Item -LiteralPath .\fluent-cfd -Destination "$HOME\.agents\skills" -Recurse
 ```
 
-安装后，当任务提到 Fluent、PyFluent、Fluent TUI、CFD 仿真设置、网格质量、边界条件、湍流模型、残差收敛、UDF 或后处理时，Codex 可以触发这个 skill。
+安装后，可用本技能处理 Fluent、PyFluent、Fluent TUI、CFD 仿真设置、网格质量、边界条件、湍流模型、残差收敛、UDF 或后处理相关的任务。
 
 ## 版本管理
 
