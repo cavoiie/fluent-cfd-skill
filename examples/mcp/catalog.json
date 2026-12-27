@@ -1,0 +1,9 @@
+{
+  "tools": [
+    {"name": "session_status", "inputSchema": {"type": "object"}},
+    {"name": "connect", "inputSchema": {"type": "object", "properties": {"mode": {"type": "string"}}}},
+    {"name": "disconnect", "inputSchema": {"type": "object"}},
+    {"name": "run_code", "inputSchema": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]}},
+    {"name": "read_case"}
+  ]
+}

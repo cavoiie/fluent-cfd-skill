@@ -1,0 +1,9 @@
+{
+  "velocity": 4,
+  "cell_size": {"value": 2, "unit": "mm"},
+  "cfl": 1,
+  "angular_speed": {"value": 1800, "unit": "rpm"},
+  "max_rotation": {"value": 1, "unit": "deg"},
+  "blades": 6,
+  "samples_per_passage": 30
+}

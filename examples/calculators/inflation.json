@@ -1,0 +1,5 @@
+{
+  "first_height": {"value": 20, "unit": "um"},
+  "layers": 15,
+  "growth_rate": 1.2
+}

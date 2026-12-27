@@ -1,0 +1,12 @@
+{
+  "velocity": 10,
+  "length": 0.05,
+  "density": 1.2,
+  "dynamic_viscosity": 0.000018,
+  "sound_speed": 343,
+  "specific_heat": 1005,
+  "conductivity": 0.026,
+  "gravity": 9.81,
+  "expansion_coefficient": 0.00333,
+  "temperature_difference": 10
+}

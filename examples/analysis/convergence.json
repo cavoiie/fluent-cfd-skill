@@ -1,0 +1,15 @@
+{
+  "mode": "steady",
+  "csv": "history.csv",
+  "index": "iteration",
+  "consecutive_checks": 3,
+  "residuals": {"continuity": 0.0001, "x_velocity": 0.00001},
+  "monitors": [
+    {"name": "dp", "unit": "Pa", "window": 5, "maximum_relative_range": 0.01, "maximum_relative_drift": 0.005}
+  ],
+  "conservation": [
+    {"name": "mass", "unit": "kg/s", "inlet": "inlet", "outlet": "outlet", "source": "source", "accumulation": "storage", "reference": "inlet", "limit": 0.001}
+  ],
+  "boundedness": {"T_min_K": [250, 400], "T_max_K": [250, 400]},
+  "warnings": {"fatal_errors": 0, "unexplained_warnings": 0}
+}

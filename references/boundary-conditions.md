@@ -1,38 +1,50 @@
-# Boundary Conditions
+# Boundaries, Zones, and Interfaces
 
-Use this reference for Fluent boundary setup and review.
+Map every Fluent zone to a physical role and contract entry. Unmapped or unexpected zones block automatic mutation.
 
-## General Checks
+## General Audit
 
-- Confirm all zone names and types match the physical geometry.
-- Check units for every scalar: velocity, pressure, mass flow, temperature, turbulence intensity, hydraulic diameter, and heat flux.
-- Ensure inlet/outlet choices match what is actually known. Do not impose both flow rate and pressure drop unless the model requires it.
-- Confirm reference/operating pressure conventions before interpreting gauge pressures.
-- Check whether outlet backflow conditions are physically defined for temperature, turbulence, and phase variables.
+- Record zone name, ID, type, adjacent regions, area, orientation, and expected physical role.
+- Verify every dimensional input with value, unit, reference frame, spatial profile, time dependence, and provenance.
+- Distinguish gauge from absolute pressure and record operating pressure.
+- Avoid over-constraining the domain with incompatible flow-rate and pressure specifications.
+- Set all backflow quantities required by active energy, turbulence, species, and phase models.
+- Check domain extent so far-field and outlet boundaries do not contaminate the objective.
 
-## Common Boundaries
+## Boundary Selection
 
-- Velocity inlet: use when direction and velocity profile are known. Provide turbulence quantities and temperature/species/phase data if active.
-- Mass-flow inlet: use when total inflow rate is known and density handling is appropriate.
-- Pressure inlet: use for compressible or open-domain cases when total/static pressure and flow direction assumptions are known.
-- Pressure outlet: common outlet when downstream static pressure is known or acceptable. Watch reversed flow warnings.
-- Outflow: use cautiously; avoid where backflow, strong gradients, or recirculation may cross the outlet.
-- Wall: check no-slip/slip, roughness, heat flux/temperature/conjugate coupling, wall motion, and wall treatment compatibility.
-- Symmetry: use only where normal velocity and normal gradients are physically zero.
-- Periodic: require matching topology and a valid periodic pressure/mass-flow assumption.
-- Interface: confirm conformal/non-conformal pairing and whether mesh interfaces or sliding interfaces are intended.
+- Velocity inlet: use for known velocity vector/profile; ensure it is compatible with compressibility and expected pressure response.
+- Mass-flow inlet: use for known total flow; verify density treatment and whether per-zone or total flow is intended.
+- Pressure inlet/outlet: distinguish static and total quantities, direction, supersonic inputs, backflow state, and operating-pressure convention.
+- Outflow: avoid for compressible, recirculating, multiphase, or strongly developing outlet flow unless justified.
+- Wall: verify slip/no-slip, roughness, motion frame, shear, thermal condition, radiation, species flux, and coupled shadow behavior.
+- Symmetry/axis: require actual geometric and physical symmetry and correct axis placement.
+- Periodic: verify topology, rotational/translational mapping, phase shift, and pressure-drop or mass-flow formulation.
+- Interface: verify conformal/non-conformal pairing, orientation, conservative transfer, rotating/sliding behavior, and contact resistance where applicable.
+- Porous/fan/jump: document coefficient source, coordinate direction, velocity basis, and validation range.
 
-## Rotating and Moving Zones
+## Read-Back Tests
 
-- For MRF, define rotating cell zones and stationary/rotating interfaces consistently.
-- For sliding mesh, verify time step, interface pairing, and transient objective.
-- For moving walls, distinguish wall motion from rotating frame motion.
+After writing boundaries, query and compare all critical values against the contract. Compute expected total inlet flow or pressure level from a simplified estimate where possible. A successful API call without matching read-back is not acceptance.
 
-## Red Flags
+Treat sustained reversed flow as evidence to investigate, not an error to suppress. Determine whether it is physical, whether backflow data are meaningful, and whether the outlet is misplaced.
 
-- Outlet placed inside a recirculation region.
-- Inlet turbulence values left as meaningless defaults.
-- Wall thermal condition omitted in a heat-transfer case.
-- Symmetry used as a convenience instead of a physical symmetry plane.
-- Gauge pressure interpreted without checking operating pressure.
+## Pressure outlet return flow
 
+Backflow state applies locally where an outlet admits flow. Plot the outward normal velocity, split signed mass rates into [inflow and outflow](calculators.md#reverse-flux), and check how both evolve from startup. For compressible cases check the local normal Mach number, backpressure, shocks and separation. The main stream Mach number alone cannot classify every face.
+
+Prevent Reverse Flow temporarily puts artificial walls on affected faces. This can change a recirculation path and outlet flux. Leave it off for diagnosis. Compare an extended outlet if the boundary intersects a wake. Verify the quantities of interest without the constraint before relying on the result.
+
+For an open vessel use the actual incoming air, composition, temperature and phase fractions. Estimate turbulence from the external environment and opening. Use a baffle length only if evidence links it to the incoming eddies. For a sensitivity test bracket the intensity and length or viscosity ratio with plausible external values and compare reverse mass, surface motion and torque. Do not infer incoming turbulence from the whole tank average.
+
+See [Fluent pressure outlet boundary conditions](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/flu_ug/flu_ug_bcs_sec_bound_cond.html).
+
+## Translational periodic pressure drop
+
+For a fully developed repeating field use the same interval for Δp and L. If Δp is upstream minus downstream pressure, dp/ds = −Δp/L. Match the periodic translation length, direction and sign in the installed version. Test by recovering the specified mass flow or equivalent friction. A periodic field can have a separate linear driving term. Constant pressure offsets cancel in a difference at fixed properties. Absolute pressure can still change density and phase state. Check solver limits on nonzero driving, variable density and multiphase flow in [Periodic Flows](https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_periodic.html) and [Operating Pressure](https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/flu_ug/flu_ug_sec_op_press.html).
+
+## Pressure and sector checks
+
+Use the [datum calculation](calculators.md#pressure) at fixed location and pressure type. If the operating pressure increases by δ, all corresponding gauge inputs must decrease by δ to hold absolute pressure fixed. Check initial and backflow data too. Gravity may add a hydrostatic correction. An incompressible ideal gas can use the operating pressure itself in density. Verify the model before asserting physical equivalence. For a periodic multiphase system, specify a constant gradient only where allowed, verify the separate pressure-based variable-density limitation, and check initial phase inventory and paired fluxes.
+
+For a rotating sector, distinguish [integrated throughput](calculators.md#sector) from flux density and pressure rise. Use the test stations, sign, frame and averaging specified by the reference experiment. Avoid arbitrary multiples of diameter. Assess wake, reverse flow, end conditions and connecting duct losses by shifting the stations. Check [rotating frames](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/flu_ug/flu_ug_sec_mzrrf.html).

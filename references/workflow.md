@@ -1,43 +1,20 @@
-# Fluent Workflow
+# From the engineering question to a Fluent run
 
-Use this reference to keep Fluent work in a reproducible order.
+Establish what the user wants to know, such as a pressure loss at a specified flow rate. For standalone calculations collect only the quantities that determine the answer. For a full case collect the following.
 
-## Task Routing
+| Decision | Evidence to capture |
+|---|---|
+| Quantity and accuracy | Surfaces, direction, area or mass weighting, time window, units, uncertainty and tolerance |
+| Geometry and physics | Scale, dimensionality, motion, interfaces, symmetry, regimes and dominant time scales |
+| Materials | State, density and viscosity laws, thermal and phase properties and provenance |
+| Boundaries | Zone names, types, profiles, sign convention, pressure reference, temperature and turbulence |
+| Numerical checks | Cell quality and resolution, convergence histories, balances, field bounds and sensitivity plan |
+| Independent comparison | Matched experimental conditions, instrumentation and uncertainty when available |
 
-- Planning or model choice: read `solver-selection.md`, then turbulence or boundary references as needed.
-- Case review: inspect mesh/setup assumptions, then read `validation-checklist.md`.
-- Running a case: read `pyfluent-mcp.md` and `numerics-and-convergence.md`.
-- Diagnosing failures: read `error-recovery.md`, then the specific reference for the failing subsystem.
-- Post-processing or trust assessment: read `validation-checklist.md`.
+## From inputs to checks
 
-## Minimum Case Definition
-
-Capture these facts before recommending solver settings:
-
-- Purpose: drag, pressure drop, heat transfer, mixing, separation, mass flow, acoustic/noise proxy, or another objective.
-- Regime: steady/transient, incompressible/compressible, laminar/turbulent, single/multiphase, reacting/non-reacting.
-- Geometry and scale: characteristic length, boundary names, rotating/moving parts, symmetry or periodicity.
-- Fluid/materials: density model, viscosity model, temperature dependence, compressibility, phase properties.
-- Boundary data: mass/velocity/pressure/temperature/turbulence inputs and expected outlet behavior.
-- Validation evidence: experiment, analytical estimate, literature, mesh independence, conservation, or engineering target.
-
-## Standard Execution Sequence
-
-1. Confirm units and scale before assigning physics.
-2. Check zones and boundary names before writing or running commands.
-3. Check mesh quality and wall resolution before judging turbulence results.
-4. Initialize with a physically plausible field.
-5. Run a short smoke test.
-6. Review residuals, warnings, reversed flow, and monitor movement.
-7. Continue only when the smoke run is numerically stable.
-8. Save case/data after meaningful setup changes or a converged/accepted state.
-
-## Reporting
-
-End with:
-
-- What was changed or checked.
-- Whether the case is runnable, converged, or validated.
-- Evidence used: residuals, monitors, conservation, mesh checks, or comparison target.
-- Remaining risks and the next smallest action.
-
+1. Choose characteristic scales in [calculators](calculators.md). Use dimensionless numbers as evidence for model selection. Document the inlet turbulence basis. Couple a wall target to a physically justified shear estimate and a feasible inflation stack. Compare the estimated step to every applicable physical limit.
+2. Copy the matching [contract template](case-contract.md) into the project. Keep provisional choices visible. Specify primary monitors, equations and caps before execution. For [multiple cases](studies.md), keep all unvaried assumptions and extraction definitions consistent.
+3. Inspect available [case and data files](offline-inspection.md). If only logs or tables exist, analyze those directly. For solver changes follow the [session sequence](pyfluent-mcp.md) first. Protect existing work before loading, configuring or initializing. Restart from the intended solution when continuing.
+4. Record all changes and check each through readback. Complete a short [bounded run](controlled-solve.md). Review warnings, field bounds, residuals, monitors and balances before proceeding.
+5. Compare actual wall y+ by zone against the chosen treatment. Run [convergence and grid analysis](analysis.md) and time-step checks where relevant. Compare measurements separately against [validation criteria](validation-checklist.md). Identify the files supporting each conclusion and any remaining limits.

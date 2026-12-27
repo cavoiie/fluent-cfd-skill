@@ -1,4 +1,4 @@
 interface:
   display_name: "Fluent CFD"
-  short_description: "Guide Fluent and PyFluent CFD workflows"
-  default_prompt: "Use Fluent CFD to plan, run, diagnose, or validate an Ansys Fluent simulation."
+  short_description: "Calculate, inspect and verify Fluent CFD cases"
+  default_prompt: "Use $fluent-cfd to check the available CFD inputs, run the relevant calculations and explain what the evidence supports."

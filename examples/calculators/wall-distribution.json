@@ -1,0 +1,12 @@
+{
+  "method": "distribution",
+  "zone": "wall",
+  "zone_type": "wall",
+  "coverage_verified": true,
+  "field": "synthetic example",
+  "values": [0.4, 1, 1.5, 3.1],
+  "areas": [0.001, 0.003, 0.004, 0.002],
+  "target_range": [0.5, 2],
+  "target_y_plus": 1,
+  "first_height": {"value": 15, "unit": "um"}
+}

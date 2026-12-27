@@ -1,57 +1,25 @@
 ---
 name: fluent-cfd
-description: Guide Ansys Fluent and PyFluent CFD simulation workflows with MCP tool-use discipline. Use when Codex works on Fluent, PyFluent, Fluent TUI, CFD or fluid simulation setup, case/data files, mesh quality, boundary conditions, turbulence models, residual convergence, UDFs, post-processing, solver diagnostics, or validation of Ansys Fluent results.
+description: Diagnose, calculate, set up and verify Ansys Fluent and PyFluent cases, including meshes, boundary conditions, transients, UDFs, convergence and automation. 适用于 Fluent 算例、y+ 与近壁网格、转捩、回流、时间步、传热、动网格、多相流、守恒与 GCI。
 ---
 
 # Fluent CFD
 
-Use this skill as the workflow and judgment layer for Ansys Fluent work. Keep Fluent documentation as the fact source, use the local `pyfluent` MCP server as the execution layer, and use this skill to decide the order of operations, checks, and validation criteria.
+Answer in the user's language. Lead with the decision and its limiting assumption. For a fault, trace the first abnormal signal. Explain a physical cause and where to look. In coupled cases, isolate one feedback path by fixing an input or replaying a small prescribed change. Say which observable would separate the causes. Ask only for decisive missing data.
 
-## Operating Rules
+Check quantities that can change the conclusion. Resolve definitions and units first. Show a short calculation and compare with the stated value, including any mismatch. Check both interpretations of ambiguous inputs. For code or settings, confirm actual behavior with one independent reading. Keep the physical diagnosis in view.
 
-- Define the physics before touching the solver: objective quantity, geometry, units, fluid, regime, steady/transient behavior, compressibility, heat transfer, multiphase, rotating zones, and expected validation evidence.
-- Do not treat residual decrease alone as convergence. Require monitor stabilization and conservation checks for the quantities that matter.
-- Do not skip mesh quality, units, boundary-zone naming, boundary-condition consistency, and wall-resolution checks.
-- Do not change turbulence models without a physical reason or a stated validation purpose.
-- Prefer safe MCP tools and explicit Fluent TUI commands. Use `execute_python` only when `PYFLUENT_MCP_ENABLE_PYTHON=1` and the workflow is trusted.
-- Before starting Fluent or consuming a license, state that the action will launch Fluent and may occupy a license/session.
-- End live Fluent sessions with `exit_fluent` when the task is complete unless the user asks to keep the session open.
+## Load by question
 
-## Workflow
+For technical advice use the supplied notes once. Otherwise pass the question as UTF-8 on stdin to `python scripts/topic.py` here. Use the selected [topics](references/answers.md) and [joint decisions](references/cross-checks.md) only where relevant. Never interpolate user text in commands. If a selection misses the question or Python is unavailable, choose headings by the quantity or mechanism at issue. Skip lookup for unrelated text editing. Read deeper guides only as needed.
 
-1. Frame the case: identify objective metrics, physics, known inputs, missing data, expected outputs, and acceptance criteria.
-2. Choose solver and models: decide pressure-based vs density-based, steady vs transient, energy, multiphase, turbulence, wall treatment, and reference values.
-3. Check the mesh and setup basis: units, cell/face zones, boundary names, quality metrics, non-orthogonality/skewness, and y+ target.
-4. Set or review materials, boundary conditions, operating/reference conditions, numerics, initialization, and monitors.
-5. Run a smoke test first: a short iteration/time-step run to catch setup errors before a full solve.
-6. Iterate or advance time while monitoring residuals, integral balances, and objective quantities.
-7. Save case/data and report validation status, remaining risks, and next checks.
+- Estimates, layers, pressure and sectors → [calculator inputs](references/calculators.md). Run `python scripts/calculators TOOL INPUT.json`. Use Python 3.10+, SI or explicit units and project files outside this folder. No solver or contract is needed.
+- Saved case/data → [offline inspection](references/offline-inspection.md). Histories and grid studies → [analysis](references/analysis.md), `python scripts/analysis convergence INPUT.json` or `grid`. Check status and missing evidence even on exit 0. [Examples](references/short-requests.md).
+- Planning → [workflow](references/workflow.md), [model](references/solver-selection.md), [mesh](references/mesh-quality.md), [studies](references/studies.md). Give mesh requirements to the preprocessor. Keep HyperMesh .hm creation separate.
+- Overall claims → [evidence ladder](references/validation-checklist.md). A snapshot cannot prove convergence. Verification requires numerical sensitivities. Validation additionally needs independent measurements with tolerances and uncertainty.
 
-## Reference Loading
+## Live work only when requested
 
-Load only the reference files needed for the current task:
+Check [environment](references/environment-and-versioning.md), [adapter](references/pyfluent-mcp.md), version, callable schemas, ownership, budget and license. Review [UDFs](references/udf-and-security.md) before loading. For changes or solves validate the [contract](references/case-contract.md) without draft mode.
 
-- `references/workflow.md`: complete Fluent workflow and task routing.
-- `references/solver-selection.md`: model and solver selection rules.
-- `references/boundary-conditions.md`: inlet, outlet, wall, symmetry, periodic, and rotating-zone boundary checks.
-- `references/turbulence-and-wall-treatment.md`: turbulence model, wall treatment, y+, and mesh implications.
-- `references/numerics-and-convergence.md`: discretization, initialization, monitors, residuals, and convergence.
-- `references/pyfluent-mcp.md`: local `pyfluent` MCP tools, call order, safety limits, and failure handling.
-- `references/validation-checklist.md`: conservation, mesh independence, physical plausibility, and post-processing checks.
-- `references/error-recovery.md`: divergence, reversed flow, negative volume, CFL, residual stalls, and launch/license failures.
-
-## MCP Tool Discipline
-
-When a task requires real Fluent execution through the local MCP server:
-
-1. Call `server_info` first to confirm PyFluent, Ansys roots, and whether Python execution is enabled.
-2. Call `launch_fluent` only after stating that Fluent will start and may consume a license.
-3. Use `read_case` for existing `.cas`, `.cas.h5`, or equivalent case files.
-4. Use `run_tui` for explicit, auditable Fluent TUI commands.
-5. Use `iterate` for a defined iteration count; prefer a short smoke run before long runs.
-6. Use `session_status` after suspicious behavior or long operations.
-7. Use `write_case_data` before closing if the state should be preserved.
-8. Use `exit_fluent` at the end of the workflow unless the user explicitly wants the session left open.
-
-If a tool returns an error, stop the automation sequence, summarize the failure, read `references/error-recovery.md` if relevant, and propose the smallest safe recovery.
-
+Inspect first. Keep attached sessions open. Verify replacement authority and [back up resident case and data](references/session-tools.md) before replacement. Check identity, units, mesh, models and zones. Preserve originals and restarts. Log and read back changes. Initialize only a fresh solution. Use [monitors](references/numerics-and-convergence.md), [bounded trials and checkpoints](references/controlled-solve.md). Stop on failure or uncertain state. Check actual progress and [diagnose](references/error-recovery.md) before retrying. Preserve [outputs](references/post-processing.md). Report only observed actions and evidence.

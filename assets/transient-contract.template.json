@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "template": true,
+  "case": {
+    "id": "example-case",
+    "objective": "Pressure drop between inlet and outlet in Pa",
+    "input_path": "input.cas.h5",
+    "output_directory": "results",
+    "dimensionality": "3d",
+    "precision": "double",
+    "max_processors": 4
+  },
+  "physics": {
+    "regimes": [
+      "transient",
+      "single-phase",
+      "incompressible"
+    ],
+    "materials": [
+      {
+        "name": "fluid",
+        "property_source": "project input"
+      }
+    ],
+    "models": [
+      {
+        "name": "viscous",
+        "selection": "laminar-or-turbulent",
+        "reason": "project basis"
+      }
+    ],
+    "assumptions": [
+      "Constant fluid properties at the project reference temperature."
+    ]
+  },
+  "boundaries": {
+    "expected_zones": [
+      {
+        "name": "inlet",
+        "type": "velocity-inlet",
+        "inputs": [
+          {
+            "quantity": "velocity",
+            "value": 1,
+            "unit": "m/s"
+          }
+        ]
+      },
+      {
+        "name": "outlet",
+        "type": "pressure-outlet",
+        "inputs": [
+          {
+            "quantity": "gauge-pressure",
+            "value": 0,
+            "unit": "Pa"
+          }
+        ]
+      }
+    ]
+  },
+  "mesh": {
+    "quality_limits": {
+      "negative_cell_volume_count": 0,
+      "minimum_orthogonal_quality": 0.01,
+      "maximum_skewness": 0.95,
+      "limits_are_provisional": true
+    },
+    "wall_resolution": {
+      "policy": "model-specific",
+      "target_y_plus": null
+    },
+    "refinement_plan": {
+      "levels": 3,
+      "objective_relative_change_limit": 0.02
+    }
+  },
+  "run": {
+    "mode": "transient",
+    "time_step_seconds": 0.001,
+    "max_iterations_per_step": 30,
+    "smoke_test": {
+      "time_steps": 2
+    },
+    "checkpoints": {
+      "time_step_interval": 20
+    },
+    "hard_stop": {
+      "maximum_time_steps": 1000,
+      "maximum_physical_time_seconds": 1,
+      "maximum_wall_time_minutes": 120
+    }
+  },
+  "acceptance": {
+    "residuals": {
+      "normalization": "Fluent scaled",
+      "per_equation": {},
+      "consecutive_checks": 5
+    },
+    "monitors": [
+      {
+        "name": "dp",
+        "unit": "Pa",
+        "window": 5,
+        "maximum_relative_range": 0.001,
+        "maximum_relative_drift": 0.0005
+      }
+    ],
+    "conservation": {
+      "mass_imbalance_relative_limit": 0.001,
+      "reference": "total inlet mass flow with storage accounted for in imbalance"
+    },
+    "boundedness": {
+      "fatal_solver_errors": 0,
+      "unexplained_clipping_events": 0
+    },
+    "sensitivity": {
+      "mesh_required": true,
+      "time_step_required": true
+    },
+    "physical_validation": {
+      "independent_reference": null,
+      "comparison_metric": null,
+      "tolerance": null,
+      "reference_kind": null
+    }
+  },
+  "deliverables": {
+    "required": [
+      "case-data",
+      "transcript",
+      "settings-manifest",
+      "monitor-csv",
+      "balances"
+    ]
+  }
+}

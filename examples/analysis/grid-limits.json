@@ -1,0 +1,22 @@
+{
+  "quantity": "dp",
+  "unit": "Pa",
+  "comparable": true,
+  "all_converged": true,
+  "max_gci_fraction": 0.005,
+  "rows": [
+    {
+      "h": 1,
+      "dp": 201
+    },
+    {
+      "h": 2,
+      "dp": 204
+    },
+    {
+      "h": 4,
+      "dp": 216
+    }
+  ],
+  "max_fine_pair_change": 0.02
+}

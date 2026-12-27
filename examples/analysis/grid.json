@@ -1,0 +1,12 @@
+{
+  "quantity": "pressure_recovery",
+  "unit": "1",
+  "comparable": true,
+  "all_converged": true,
+  "max_gci_fraction": 0.002,
+  "rows": [
+    {"h": 1, "pressure_recovery": 0.97050},
+    {"h": 2, "pressure_recovery": 0.96854},
+    {"h": 4, "pressure_recovery": 0.96178}
+  ]
+}

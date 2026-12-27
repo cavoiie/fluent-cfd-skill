@@ -1,0 +1,5 @@
+{
+  "velocity": 10,
+  "intensity": {"value": 5, "unit": "%"},
+  "length_scale": {"value": 7, "unit": "mm"}
+}

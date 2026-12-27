@@ -1,31 +1,34 @@
-# Solver Selection
+# Solver and Model Selection
 
-Use this reference when choosing Fluent solver settings or reviewing whether a case setup matches the physics.
+Use the simplest model that resolves the objective physics and can be checked against evidence. Record rejected alternatives and why they were rejected.
 
-## Primary Choices
+## Regime Map
 
-- Pressure-based solver: default for most incompressible, low-speed, and mildly compressible flows.
-- Density-based solver: prefer for high-speed compressible flows with shocks, strong wave behavior, or tightly coupled density-pressure dynamics.
-- Steady: use only when boundary conditions and expected flow features are time-independent and the target quantity should settle.
-- Transient: use for vortex shedding, rotating/moving geometry with time-resolved effects, startup/shutdown, sloshing, unsteady multiphase, or any objective depending on time history.
+Calculate or bound the relevant nondimensional groups before selection: Reynolds, Mach, Prandtl, Rayleigh/Grashof, Froude, Weber, Strouhal, and rotational Reynolds numbers as applicable.
 
-## Physics Toggles
+- Pressure-based is suitable for most incompressible and many compressible cases. Do not reject it solely because Mach number is nonzero.
+- Density-based is a strong candidate for shocks, strong wave coupling, and high-speed compressible flow. Compare stiffness, boundary formulation, and available validation evidence.
+- Steady is acceptable only when the physics and objective admit a stationary solution. Persistent physical oscillation is not a convergence defect to suppress.
+- Transient is required for time-resolved moving geometry, vortex shedding, startup, interface evolution, unsteady reactions, or waveform/statistical objectives.
 
-- Energy equation: enable for heat transfer, buoyancy with temperature variation, compressible flow, conjugate heat transfer, radiation, or temperature-dependent properties.
-- Gravity: enable for buoyancy, free-surface orientation, settling, hydrostatics, or density-stratified flow.
-- Multiphase: require phase inventory, interface/dispersion assumption, phase interaction model, and expected observable before choosing VOF, mixture, Eulerian, or DPM.
-- Rotating machinery: distinguish frame change from physical motion. Use MRF for steady approximate rotating regions; use sliding mesh for time-resolved blade-passing or transient interaction.
+## Physics Decisions
 
-## Questions To Resolve
+- Energy: activate for heat transfer, compressibility, buoyancy with thermal density variation, radiation, conjugate heat transfer, or temperature-dependent properties.
+- Density: choose constant, ideal gas, incompressible ideal gas, real gas, Boussinesq, or tabulated behavior from the actual pressure/temperature range.
+- Gravity: define magnitude, coordinate direction, reference density, and operating-pressure convention.
+- Turbulence: use `turbulence-and-wall-treatment.md`; do not choose independently of wall mesh.
+- Rotating machinery: separate rotating reference frames, moving walls, mesh motion, and blade-passing transients.
+- Multiphase/species/reaction/radiation: use `multiphysics.md`; each requires additional conservation and stability criteria.
 
-- What is the Mach number or expected compressibility effect?
-- Is the goal a time-average, final steady value, or transient waveform?
-- Is separation, swirl, shock, phase interface, heat transfer, or chemical reaction central to the result?
-- Are reference values and operating pressure physically meaningful for the expected outputs?
+## Selection Record
 
-## Guardrails
+For each active model record:
 
-- Do not select a more complex model just because it is available.
-- Do not use steady MRF when the user's target is inherently unsteady.
-- Do not ignore density/temperature coupling when buoyancy or compressibility drives the flow.
+- Physical phenomenon represented.
+- Assumptions and validity range.
+- Required material and boundary inputs.
+- Mesh and time-step implications.
+- Objective quantity affected.
+- Independent check or sensitivity test.
 
+Reject unnecessary complexity when its inputs or validation evidence are unavailable. Do not use model changes as a convergence treatment without a physical hypothesis.

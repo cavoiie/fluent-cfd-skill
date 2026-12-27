@@ -1,0 +1,93 @@
+{
+  "mode": "steady",
+  "index": "i",
+  "consecutive_checks": 3,
+  "residuals": {
+    "cont": 0.0001
+  },
+  "monitors": [
+    {
+      "name": "dp",
+      "unit": "Pa",
+      "window": 4,
+      "maximum_absolute_range": 0.5,
+      "maximum_absolute_drift": 0.3
+    }
+  ],
+  "conservation": [
+    {
+      "name": "mass",
+      "unit": "kg/s",
+      "inlet": "mass_in",
+      "outlet": "mass_out",
+      "source": 0.02,
+      "accumulation": 0,
+      "reference": 1,
+      "limit": 0.002
+    }
+  ],
+  "boundedness": {
+    "tmin": [
+      250,
+      350
+    ],
+    "tmax": [
+      250,
+      350
+    ]
+  },
+  "warnings": {
+    "fatal_errors": 0,
+    "unexplained_warnings": 1
+  },
+  "rows": [
+    {
+      "i": 91,
+      "dp": 102,
+      "mass_in": 1.0,
+      "mass_out": 1.017,
+      "cont": 1e-06,
+      "tmin": 286,
+      "tmax": 312
+    },
+    {
+      "i": 92,
+      "dp": 102.1,
+      "mass_in": 1.0,
+      "mass_out": 1.017,
+      "cont": 1e-06,
+      "tmin": 286,
+      "tmax": 312
+    },
+    {
+      "i": 93,
+      "dp": 102.2,
+      "mass_in": 1.0,
+      "mass_out": 1.017,
+      "cont": 1e-06,
+      "tmin": 286,
+      "tmax": 312
+    },
+    {
+      "i": 94,
+      "dp": 102.1,
+      "mass_in": 1.0,
+      "mass_out": 1.017,
+      "cont": 1e-06,
+      "tmin": 286,
+      "tmax": 312
+    },
+    {
+      "i": 95,
+      "dp": 102.2,
+      "mass_in": 1.0,
+      "mass_out": 1.017,
+      "cont": 1e-06,
+      "tmin": 286,
+      "tmax": 312
+    }
+  ],
+  "warning_first_indices": {
+    "unexplained_warnings": 93
+  }
+}

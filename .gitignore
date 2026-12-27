@@ -7,3 +7,48 @@ Thumbs.db
 __pycache__/
 .mcp.json
 
+# Local Python tooling
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials and per-machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.lic
+*.sif
+server-info*.txt
+server_info*.txt
+.codex/
+.idea/
+.vscode/
+
+# Local Fluent projects, checkpoints and worker output
+*.cas
+*.cas.gz
+*.cas.h5
+*.dat
+*.dat.gz
+*.dat.h5
+*.msh
+*.msh.gz
+*.msh.h5
+*.flprj
+*.wbpj
+*.wbpz
+*.jou
+*.out
+*.udm
+*.cgns
+libudf/
+runs/
+solve-*/
+attempt-*/
+.study.lock
+/wall.json

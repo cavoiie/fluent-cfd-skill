@@ -1,0 +1,8 @@
+{
+  "method": "smooth_pipe",
+  "diameter": {"value": 25, "unit": "mm"},
+  "velocity": 2,
+  "density": 1000,
+  "dynamic_viscosity": {"value": 1, "unit": "cP"},
+  "target_y_plus": 1
+}

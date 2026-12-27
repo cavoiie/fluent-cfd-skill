@@ -1,0 +1,44 @@
+{
+  "source": "https://github.com/ansys/example-data/tree/main/pyfluent/file_session",
+  "files_sha256": {
+    "elbow1.cas.h5": "d9e1aa38362e6187a3dc257363a11bad9a2fd1452085b3af964b26f7048acfd1",
+    "elbow1.dat.h5": "dc38e7f1337b1390c3caf54d3a27921665021675e9103fa47d5ec32b097d7a25"
+  },
+  "commands": [
+    "python scripts/inspect_case.py elbow1.cas.h5 --data elbow1.dat.h5 --zone wall --export-y-plus wall.json --json",
+    "python scripts/calculators y-plus wall.json"
+  ],
+  "expected": {
+    "fluent_version": "24.1",
+    "dimension": 3,
+    "precision": "double",
+    "counts": {
+      "cells": 13852,
+      "faces": 44500,
+      "nodes": 16968
+    },
+    "types": {
+      "wall": "wall",
+      "symmetry": "symmetry",
+      "pressure-outlet-7": "pressure-outlet",
+      "velocity-inlet-6": "velocity-inlet",
+      "velocity-inlet-5": "velocity-inlet",
+      "default-interior": "interior"
+    },
+    "field": "SV_WALL_YPLUS",
+    "stored_face_ranges": [
+      [
+        1,
+        3630
+      ]
+    ],
+    "wall": {
+      "covered_faces": 3630,
+      "minimum": 37.41352640651991,
+      "maximum": 223.98880166608333,
+      "area_weighted_mean": 84.26485547781468
+    },
+    "nonwall_y_plus_status": "not_applicable",
+    "convergence": "NOT_EVALUATED"
+  }
+}

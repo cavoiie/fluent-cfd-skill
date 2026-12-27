@@ -1,0 +1,12 @@
+{
+  "tool": "dimensionless",
+  "base": {
+    "velocity": 5,
+    "length": {"value": 50, "unit": "mm"},
+    "density": 1.2,
+    "dynamic_viscosity": 0.000018,
+    "sound_speed": 343
+  },
+  "axes": {"velocity": [5, 10, 15], "length.value": [25, 50]},
+  "metrics": ["result.Re", "result.Ma"]
+}

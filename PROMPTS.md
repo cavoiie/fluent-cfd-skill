@@ -1,106 +1,41 @@
-# Prompt Templates
+# Example prompts
 
-English | [简体中文](PROMPTS.zh-CN.md)
+[简体中文](PROMPTS.zh-CN.md) · [Overview](README.md)
 
-Use these templates with the `fluent-cfd` skill when asking Codex to plan, review, run, or diagnose Ansys Fluent and PyFluent CFD work.
+## Brief questions
 
-## Full Workflow Template
+Attach the available project evidence and ask “Can these layers fit?”, “Is the step small enough?”, “Can we accept this run?” or “Has it stalled?”. The [worked examples](references/short-requests.md) explain how to handle missing evidence. The longer prompts below can be used to request specific deliverables.
 
-```text
-Use the fluent-cfd skill for this Fluent / PyFluent / CFD task.
+## Elapsed time and return flow
 
-Goal:
-- [Describe the task: check convergence / set boundary conditions / choose turbulence model / run 50 PyFluent iterations]
+> The solver resumed at 1.2 s and accepted 2, 3 and 5 ms steps. The cap is 20 iterations per step. What is the new Flow Time? Can I predict the step count to advance a full second?
 
-Available files:
-- Case file: [path or file name]
-- Data file: [path or file name, if any]
-- Mesh file: [path or file name, if any]
-- Supporting material: [experiment data, screenshots, residual plots, logs]
+> Three outlet faces carry +0.09, −0.01 and 0 kg/s in an outward-positive convention. Their areas are 0.1, 0.8 and 0.1 m². How much flow returns, and what evidence is missing before I decide to extend the domain?
 
-Physics:
-- Fluid: [air / water / other]
-- Flow type: [internal / external / rotating machinery / multiphase / heat transfer / compressible]
-- Time behavior: [steady / transient / unsure]
-- Key objective quantity: [pressure drop / drag / lift / temperature / flow rate / mixing efficiency / other]
-- Known boundary conditions: [inlets, outlets, walls, thermal boundaries]
+## Wall mesh
 
-Please do the following:
-1. Judge whether the provided information is enough. If not, list the minimum missing information.
-2. Review the setup according to the Fluent CFD workflow.
-3. Explain whether the solver, physics models, turbulence model, boundary conditions, and numerics are reasonable.
-4. Do not judge convergence from residuals alone. Check monitors, mass/energy conservation, and physical plausibility.
-5. If PyFluent MCP is needed, state first that Fluent may launch and consume a license.
-6. Run a smoke test before any long iteration sequence.
-7. End with one status: runnable / numerically converged / physically credible / not trusted, with reasons.
+> Use $fluent-cfd to estimate Re and the first layer for a fully developed smooth round pipe with 25 mm diameter, 2 m/s bulk speed, 1000 kg/m³ density, 1 cP viscosity and target y+ of 1. Give both centroid distance and full height. Use the height with 15 layers and 1.2 growth to find the last layer and total thickness.
 
-Output format:
-- Problem summary
-- Key assumptions
-- Review results
-- Recommended changes
-- PyFluent/TUI steps
-- Convergence and validation criteria
-- Next step
-```
+## Inlet turbulence and time scales
 
-## Short Daily Template
+> Use $fluent-cfd for k, ε and ω from 10 m/s, 5% intensity and a 7 mm length scale. In the rotating zone use 1800 rpm, six blades, at most 1 degree per step and at least 30 samples per blade passage. Also check a flow-aligned cell of 2 mm at a local relative speed of 4 m/s and CFL 1. Give every time constraint and a step verification plan.
 
-```text
-Use the fluent-cfd skill for this Fluent task: [task description].
+## Offline inspection
 
-Files: [case/data/log/screenshot paths]
-Objective quantity: [pressure drop / force / temperature / flow rate / other]
-Physics: [steady/transient, compressible/incompressible, heat transfer/multiphase/turbulent]
-Boundary conditions: [inlet, outlet, wall setup]
+> Use $fluent-cfd to check [case] and [data] without launching Fluent. Verify zone types and actual y+ coverage. For each wall give extrema, mean, fraction in [range], weighting method and missing evidence.
 
-Review this using the CFD workflow. Do not rely on residuals alone; also check monitors, conservation, and physical plausibility.
-If Fluent must be launched, state that it may consume a license and run a smoke test first.
-End with whether the result is trustworthy and what to do next.
-```
+## Convergence and grid checks
 
-## PyFluent MCP Run Template
+> Use $fluent-cfd with [contract], [CSV histories] and [transcript]. Identify restarts or changes of discretization. Test residuals, pressure-drop drift, mass conservation, field bounds and warnings. Suggest one controlled recovery test if a criterion fails.
 
-```text
-Use the fluent-cfd skill and pyfluent MCP for this case.
+> Use $fluent-cfd to compare [three grid runs]. Check convergence, setup and extraction consistency. Calculate observed order, extrapolation and fine-grid GCI where justified. Explain what limits the conclusion.
 
-Case file:
-[.cas or .cas.h5 path]
+## Parameter study
 
-Goal:
-- Launch Fluent
-- Read the case
-- Check session status
-- Run a 20-iteration smoke test first
-- If stable, run [N] more iterations
-- Save case/data to: [output path]
-- Close the Fluent session
+> Use $fluent-cfd to plan and run the offline Re and Ma study for speeds 5, 10 and 15 m/s and diameters 25 and 50 mm. Use 1.2 kg/m³ density, 1.8e-5 Pa·s dynamic viscosity and sound speed 343 m/s. Keep per-case results and a CSV in [directory]. Resume intact work.
 
-Requirements:
-- Before launch, state that a Fluent license/session may be consumed.
-- Explain each MCP tool call.
-- If divergence, reversed flow, negative volume, license failure, or TUI error appears, stop and diagnose.
-- Do not use execute_python unless I explicitly allow it.
-```
+## Plan or execute
 
-## Convergence Diagnosis Template
+> Use $fluent-cfd for a read-only review of [case] for [quantity and accuracy]. Check units, mesh, properties, boundaries, models, wall treatment and acceptance evidence. Identify material gaps without starting Fluent.
 
-```text
-Use the fluent-cfd skill to diagnose this Fluent convergence problem.
-
-Provided information:
-- Residual history: [screenshot/data]
-- Monitors: [force / pressure drop / mass flow / temperature / other]
-- Fluent warnings/errors: [paste log]
-- Mesh quality: [skewness / orthogonal quality / y+]
-- Boundary conditions: [inlets / outlets / walls]
-- Model setup: [turbulence / energy / multiphase / transient]
-
-Please determine:
-1. Is this mainly a numerical issue, physics setup issue, mesh issue, or boundary-condition issue?
-2. Can the current result be considered converged?
-3. What is the smallest safe modification?
-4. What smoke test should be run after the modification?
-5. Which metrics should be used for final acceptance?
-```
-
+> Use $fluent-cfd to execute [completed contract] in [trusted interface]. A new independent session is authorized. Check version and license implications first. Preserve existing work. Run the bounded trial and continue in batches only with passing evidence. Stop and check state on error or timeout. Save checkpoints and monitors, and close only the session created here.
